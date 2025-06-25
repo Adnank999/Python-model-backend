@@ -16,6 +16,8 @@ import modules.meta_parser
 import args_manager
 import copy
 import launch
+
+
 from extras.inpaint_mask import SAMOptions
 
 from modules.sdxl_styles import legal_style_names
@@ -23,6 +25,8 @@ from modules.private_logger import get_current_html_path
 from modules.ui_gradio_extensions import reload_javascript
 from modules.auth import auth_enabled, check_auth
 from modules.util import is_json
+
+
 
 def get_task(*args):
     args = list(args)
@@ -151,6 +155,7 @@ if isinstance(args_manager.args.preset, str):
     title += ' ' + args_manager.args.preset
 
 shared.gradio_root = gr.Blocks(title=title).queue()
+
 
 with shared.gradio_root:
     currentTask = gr.State(worker.AsyncTask(args=[]))
@@ -1117,12 +1122,37 @@ def dump_default_english_config():
 
 # dump_default_english_config()
 
+
+
+# shared.gradio_root.launch(
+#     inbrowser=args_manager.args.in_browser,
+#     server_name=args_manager.args.listen,
+#     server_port=args_manager.args.port,
+#     share=args_manager.args.share,
+#     auth=check_auth if (args_manager.args.share or args_manager.args.listen) and auth_enabled else None,
+#     allowed_paths=[modules.config.path_outputs],
+#     blocked_paths=[constants.AUTH_FILENAME]
+# )
+
+certfile = "C:/certificate/fashionmodel.bzm.com.bd-crt.pem"  
+keyfile =  "C:/certificate/fashionmodel.bzm.com.bd-key.pem" 
+
+
+
 shared.gradio_root.launch(
-    inbrowser=args_manager.args.in_browser,
-    server_name=args_manager.args.listen,
-    server_port=args_manager.args.port,
-    share=args_manager.args.share,
-    auth=check_auth if (args_manager.args.share or args_manager.args.listen) and auth_enabled else None,
-    allowed_paths=[modules.config.path_outputs],
-    blocked_paths=[constants.AUTH_FILENAME]
+        inbrowser=args_manager.args.in_browser,
+        server_name=args_manager.args.listen,
+        server_port=args_manager.args.port,
+        share=args_manager.args.share,
+        # auth=check_auth if (args_manager.args.share or args_manager.args.listen) and auth_enabled else None,
+        auth=None,
+        allowed_paths=[modules.config.path_outputs],
+        blocked_paths=[constants.AUTH_FILENAME],
+        ssl_certfile=certfile,
+        ssl_keyfile=keyfile,
+        ssl_verify=False
+
 )
+
+
+
